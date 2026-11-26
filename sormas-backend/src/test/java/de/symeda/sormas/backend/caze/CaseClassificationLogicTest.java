@@ -823,6 +823,11 @@ public class CaseClassificationLogicTest extends AbstractBeanTest {
 		caze.getEpiData().setContactWithSourceCaseKnown(YesNoUnknown.NO);
 		caze = getCaseFacade().save(caze);
 		assertEquals(CaseClassification.SUSPECT, caze.getCaseClassification());
+		// A known contact without the clinical criteria is not a probable case
+		caze = creator.createUnclassifiedCase(Disease.MEASLES);
+		caze.getEpiData().setContactWithSourceCaseKnown(YesNoUnknown.YES);
+		caze = getCaseFacade().save(caze);
+		assertEquals(CaseClassification.NOT_CLASSIFIED, caze.getCaseClassification());
 
 		// Confirmed
 		caze = buildSuspectCase(Disease.MEASLES);

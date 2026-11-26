@@ -380,9 +380,9 @@ public class CaseClassificationFacadeEjb implements CaseClassificationFacade {
 						PathogenTestType.GENOTYPING)));
 			addCriteria(Disease.MEASLES, DateHelper.getDateZero(2020, 11, 6), suspect, probable, confirmed, null);
 		} else {
-			probable = epiData(EpiDataDto.CONTACT_WITH_SOURCE_CASE_KNOWN);
+			probable = allOf(suspect, epiData(EpiDataDto.CONTACT_WITH_SOURCE_CASE_KNOWN));
 			confirmed = allOf(suspect, positiveTestResult(Disease.MEASLES, PathogenTestType.IGM_SERUM_ANTIBODY));
-			addCriteria(Disease.MEASLES, DateHelper.getDateZero(2020, 11, 6), suspect, probable, confirmed, notACase(Disease.MEASLES));
+			addCriteria(Disease.MEASLES, DateHelper.getDateZero(2026, 11, 26), suspect, probable, confirmed, notACase(Disease.MEASLES));
 		}
 
 		// Cholera
